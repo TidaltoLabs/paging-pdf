@@ -8,3 +8,7 @@ updated: 2026-12-05
 # Paging PDF 变更记录
 
 ## [Unreleased]
+
+- 提供独立 PDF 生成编排及 Playwright、Electron 驱动。
+- 保留原有分页结果、零打印边距、页面范围、打印背景和缩放设置。
+- 增加逐文件覆盖率门禁、真实 Chromium 验证、独立 npm 消费测试与标签发布工作流。

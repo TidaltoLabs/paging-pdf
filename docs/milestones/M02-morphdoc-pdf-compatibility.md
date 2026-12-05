@@ -56,4 +56,4 @@ Web、桌面分别导出 SVG 和 PNG 图表 PDF。页数、文字、链接、资
 
 ## 九、验收记录
 
-实现后记录完整兼容矩阵和回归。
+MorphDoc 候选已通过真实 Web Chromium、Electron 和 macOS arm64 应用包导出。两端 SVG 和 PNG 模式下，12 页 PDF 在同一环境下逐像素一致。本阶段使用固定候选压缩包，正式 npm 安装仍随三仓统一发布验证。 [独立 PDF 打印 CI](https://github.com/TidaltoLabs/paging-pdf/actions/runs/47470172768)
