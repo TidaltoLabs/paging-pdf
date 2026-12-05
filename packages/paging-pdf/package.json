@@ -1,0 +1,19 @@
+{
+  "name": "@tidaltolabs/paging-pdf",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": { "type": "git", "url": "git+https://github.com/TidaltoLabs/paging-pdf.git" },
+  "engines": { "node": ">=22" },
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./playwright": { "types": "./dist/playwright.d.ts", "import": "./dist/playwright.js" },
+    "./electron": { "types": "./dist/electron.d.ts", "import": "./dist/electron.js" }
+  },
+  "files": ["dist", "LICENSE"],
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}
