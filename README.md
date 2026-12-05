@@ -2,6 +2,8 @@
 
 Paged.js 分页结果的 PDF 导出包。面向 Node.js 服务与 Electron 主进程，复用浏览器中的分页入口，再用宿主选择的 Chromium 打印已就绪的页面。当前仓库为 A1 PDF 包系的初始源码和协作入口。
 
+从 [工程文档](docs/README.md) 查看开发规约、路线图、打印驱动契约和验收。
+
 ## 包系设计
 
 - `@tidaltolabs/paging-pdf` 负责导出编排，包括建立打印会话、等待文档和媒体就绪、输出 PDF、清理会话。
