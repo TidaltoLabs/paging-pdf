@@ -2,12 +2,16 @@
 title: Paging PDF 变更记录
 type: changelog
 status: active
-updated: 2026-12-05
+updated: 2026-12-11
 ---
 
 # Paging PDF 变更记录
 
 ## [Unreleased]
+
+## [0.2.1] - 2026-12-11
+
+- 切换发布流水线至 GitHub Actions npm OIDC Trusted Publishing 溯源发布并完成版本验证。
 
 ## [0.2.0] - 2026-12-05
 
