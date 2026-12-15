@@ -1,17 +1,65 @@
 # Paging PDF
 
-Paged.js 分页结果的 PDF 导出包。面向 Node.js 服务与 Electron 主进程，复用浏览器中的分页入口，再用宿主选择的 Chromium 打印已就绪的页面。
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-从 [工程文档](docs/README.md) 查看开发规约、路线图、打印驱动契约和验收。
+Paged.js 分页结果的轻量无侵入 PDF 导出编排器（`@tidaltolabs/paging-pdf@0.2.1`）。面向 **Node.js（Playwright）** 与 **Electron 主进程（BrowserWindow）** 提供极简 `PdfSession` 生命周期治理：准备页面会话 -> 分页并拿回精确页数 -> 生成锁死 CSS `@page` 尺寸的打印计划 -> 导出 PDF 二进制 -> 异常安全的 `close()` 资源回收。
 
-## 包系设计
+## 多入口架构
 
-- `@tidaltolabs/paging-pdf` 负责导出编排，包括建立打印会话、等待文档和媒体就绪、输出 PDF、清理会话。
-- Node.js 宿主通过 `@tidaltolabs/paging-pdf/playwright` 注入 Playwright 打印页。Electron 宿主通过 `@tidaltolabs/paging-pdf/electron` 接入自己的窗口和 `webContents.printToPDF()`。
-- 浏览器会话加载 `@tidaltolabs/paging-engine` 的公开分页入口。主题和 Markdown 内容由宿主准备，经同一运行时得到预览与导出共用的分页结果。
+```mermaid
+flowchart LR
+    Caller["宿主应用 / morphdoc-server"] --> Core["@tidaltolabs/paging-pdf (generatePagedPdf / createPdfPrintPlan)"]
+    Node["@tidaltolabs/paging-pdf/playwright"] --> Core
+    Elec["@tidaltolabs/paging-pdf/electron"] --> Core
+    Core -- "读取 pageCount" --> Plan["PdfPrintPlan (preferCSSPageSize: true, displayHeaderFooter: false)"]
+```
 
-## 与 MorphDoc 联调
+- **主入口 `@tidaltolabs/paging-pdf`**：宿主无关打印规划器 `createPdfPrintPlan` 与抽象会话驱动 `generatePagedPdf`。
+- **Node 端 `@tidaltolabs/paging-pdf/playwright`**：`createPlaywrightPdfSession` 与 `PlaywrightPdfPrintOptions` 适配 Playwright `Page` 接口。
+- **桌面端 `@tidaltolabs/paging-pdf/electron`**：`createElectronPdfSession` 与 `createElectronPrintOptions` 适配 Electron `webContents.printToPDF()`（单位转换与页边距锁定为 0，由 CSS `@page` 控制物理边距）。
 
-源码联调路径为 `submodules/paging-pdf`。正式构建通过 MorphDoc 的 npm 包清单和锁文件选择发布版本。Chromium 版本、资源访问策略和并发预算由宿主配置。
+## 安装
 
-驱动通过 `generatePagedPdf` 提供分页函数和打印回执，回执的页数决定打印范围。项目采用 [Apache-2.0 许可](LICENSE)。
+```bash
+pnpm add @tidaltolabs/paging-pdf@0.2.1
+```
+
+## 快速上手（Playwright 示例）
+
+```ts
+import { generatePagedPdf } from "@tidaltolabs/paging-pdf";
+import { createPlaywrightPdfSession } from "@tidaltolabs/paging-pdf/playwright";
+
+const session = createPlaywrightPdfSession({
+  createPage: () => browser.newPage(),
+  preparePage: async (page) => { /* ... */ },
+  renderPage: async (page, input) => ({ pageCount: 3 }),
+});
+
+const result = await generatePagedPdf(
+  payload,
+  { background: true, scale: 1 },
+  session,
+  abortController.signal
+);
+console.log("总页数:", result.result.pageCount, "PDF 字节:", result.pdf.byteLength, "耗时:", result.timings.totalMs);
+```
+
+## 文档导航
+
+| 文档 | 内容摘要 | 适用读者 |
+|---|---|---|
+| [完整 API 与参数参考](docs/api-reference.md) | 三个子路径导出全表、`PdfSession`、`PdfPrintPlan` 及 Playwright/Electron 选项说明 | PDF 导出集成工程师 |
+| [跨仓对接契约](docs/integration.md) | 与 `paging-engine`、`markdown-document`、`morphdoc-server` 的协同契约 | 全栈工程团队 |
+| [工程文档总目录](docs/README.md) | 既有调研、决策（D1）、打印驱动契约（A1）、里程碑与审计文档 | 仓库维护者 |
+
+## 本地验证
+
+```bash
+pnpm install --frozen-lockfile
+pnpm run verify
+```
+
+## 开源协议
+
+[Apache-2.0](LICENSE)
