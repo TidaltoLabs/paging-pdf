@@ -9,6 +9,10 @@ updated: 2026-12-11
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-15
+
+- 随 `markdown-kit` 全生态锁步统一升级版本号至 `0.6.0`（无接口破坏性变更）。
+
 ## [0.2.1] - 2026-12-11
 
 - 切换发布流水线至 GitHub Actions npm OIDC Trusted Publishing 溯源发布并完成版本验证。
