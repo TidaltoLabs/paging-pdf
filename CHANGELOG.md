@@ -9,6 +9,10 @@ updated: 2026-12-11
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-17
+
+- 同步对齐 `@tidaltolabs/paging-engine` 至 `0.7.1` 并随全生态锁步升版至 `0.7.1`。
+
 ## [0.7.0] - 2026-12-17
 
 - 收口为轻量兼容桥接层，从 `@tidaltolabs/paging-engine/pdf`、`/pdf/playwright`、`/pdf/electron` 透传重导出 PDF 驱动契约。
