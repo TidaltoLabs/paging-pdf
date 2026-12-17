@@ -9,6 +9,11 @@ updated: 2026-12-11
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-17
+
+- 收口为轻量兼容桥接层，从 `@tidaltolabs/paging-engine/pdf`、`/pdf/playwright`、`/pdf/electron` 透传重导出 PDF 驱动契约。
+- 随 `markdown-kit` 全生态锁步统一升版至 `0.7.0`。
+
 ## [0.6.0] - 2026-12-15
 
 - 随 `markdown-kit` 全生态锁步统一升级版本号至 `0.6.0`（无接口破坏性变更）。
