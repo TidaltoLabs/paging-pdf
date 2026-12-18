@@ -9,6 +9,10 @@ updated: 2026-12-11
 
 ## [Unreleased]
 
+## [0.7.4] - 2026-12-18
+
+- 补齐 `"sideEffects": false` 声明并同步对齐 `@tidaltolabs/paging-engine` 至 `0.7.4`，随全生态锁步升版至 `0.7.4`。
+
 ## [0.7.3] - 2026-12-18
 
 - 同步对齐 `@tidaltolabs/paging-engine` 至 `0.7.3` 并随全生态锁步升版至 `0.7.3`。
