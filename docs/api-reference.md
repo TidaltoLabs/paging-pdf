@@ -1,6 +1,6 @@
 # paging-pdf 完整 API 与参数参考
 
-本文档列出 `@tidaltolabs/paging-pdf@0.2.1` 主入口、`./playwright` 与 `./electron` 三个子路径的全部类型与函数签名。
+本文档列出 `@tidaltolabs/paging-pdf@0.8.1` 主入口、`./playwright` 与 `./electron` 三个子路径的全部类型与函数签名（底层透传重导出 `@tidaltolabs/paging-engine/pdf`）。
 
 ---
 

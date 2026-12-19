@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-Paged.js 分页结果的轻量无侵入 PDF 导出编排器（`@tidaltolabs/paging-pdf@0.2.1`）。面向 **Node.js（Playwright）** 与 **Electron 主进程（BrowserWindow）** 提供极简 `PdfSession` 生命周期治理：准备页面会话 -> 分页并拿回精确页数 -> 生成锁死 CSS `@page` 尺寸的打印计划 -> 导出 PDF 二进制 -> 异常安全的 `close()` 资源回收。
+Paged.js 分页结果的轻量无侵入 PDF 导出编排器（`@tidaltolabs/paging-pdf@0.8.1`，自 `v0.7.0` 起作为 `@tidaltolabs/paging-engine/pdf` 的薄兼容桥接包）。面向 **Node.js（Playwright）** 与 **Electron 主进程（BrowserWindow）** 提供极简 `PdfSession` 生命周期治理：准备页面会话 -> 分页并拿回精确页数 -> 生成锁死 CSS `@page` 尺寸的打印计划 -> 导出 PDF 二进制 -> 异常安全的 `close()` 资源回收。
 
 ## 多入口架构
 
@@ -21,7 +21,7 @@ flowchart LR
 ## 安装
 
 ```bash
-pnpm add @tidaltolabs/paging-pdf@0.2.1
+pnpm add @tidaltolabs/paging-pdf@^0.8.1
 ```
 
 ## 快速上手（Playwright 示例）

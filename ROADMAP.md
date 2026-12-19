@@ -2,7 +2,7 @@
 title: Paging PDF 路线图
 type: roadmap
 status: active
-updated: 2026-12-05
+updated: 2026-12-19
 ---
 
 # Paging PDF 路线图
@@ -15,8 +15,9 @@ updated: 2026-12-05
 
 | 里程碑 | 版本 | 目标 | 状态 | 依赖 |
 | --- | --- | --- | --- | --- |
-| [[M01-portable-pdf-print]] | `0.1.z` | 同一分页输入可由两种驱动打印 | 候选验收通过 | A1 分页输出契约和当前双端打印路径 |
-| [[M02-morphdoc-pdf-compatibility]] | `0.2.z` | MorphDoc 双端导出使用独立打印包 | 宿主对照通过，统一发版中 | M01 双端驱动及已验证的独立分页产物 |
+| [[M01-portable-pdf-print]] | `0.1.z` | 同一分页输入可由两种驱动打印 | ✅ 已完成 | A1 分页输出契约和当前双端打印路径 |
+| [[M02-morphdoc-pdf-compatibility]] | `0.2.z` | MorphDoc 双端导出使用独立打印包 | ✅ 已完成 | M01 双端驱动及已验证的独立分页产物 |
+| 薄兼容桥接与全仓锁步 | `0.6.0`–`0.8.1` | 核心驱动收口至 `@tidaltolabs/paging-engine/pdf`，本包保留薄重导出桥接并随 `markdown-kit` 锁步发布至 **`0.8.1`** | ✅ 已发布 | `markdown-kit v0.8.1` |
 
 ## 二、调研与决策索引
 

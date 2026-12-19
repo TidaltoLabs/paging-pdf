@@ -2,7 +2,7 @@
 title: Paging PDF 开发规约
 type: agents-guide
 status: active
-updated: 2026-12-05
+updated: 2026-12-19
 ---
 
 # Paging PDF 开发规约
@@ -21,7 +21,7 @@ TypeScript、ESM、Node.js、pnpm。Chromium 由宿主提供，Web 用 Playwrigh
 
 ## 三、版本和发布
 
-语义版本 `x.y.z`。`x` 用于公开契约的破坏性变更，`y` 对应里程碑，`z` 对应里程碑内补充。M01 → `0.1.z`，M02 → `0.2.z`。[[ROADMAP]] 是版本与里程碑映射的唯一权威。里程碑验收后准备 `x.y.0`，同一里程碑的补充递增 `z`。跨里程碑同步路线图和变更记录。三个包系都完成拆分与 MorphDoc 对照验收后，统一安排正式 npm 发布。
+语义版本 `x.y.z`。自 `markdown-kit v0.6.0` 起实行全 14 仓严格锁步统一版本纪律（当前发布基线 **`0.8.1`**）：本包自 `v0.7.0` 起为 `@tidaltolabs/paging-engine/pdf` 的薄兼容桥接包。[[ROADMAP]] 记录历史里程碑映射，发版统一遵循 `markdown-kit` 总仓拓扑顺序。
 
 ## 四、开工门禁
 
