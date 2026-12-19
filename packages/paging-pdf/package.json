@@ -1,6 +1,6 @@
 {
   "name": "@tidaltolabs/paging-pdf",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "description": "兼容桥接包：从 @tidaltolabs/paging-engine/pdf 透传 Playwright 与 Electron PDF 打印驱动",
   "type": "module",
   "sideEffects": false,
@@ -38,6 +38,6 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@tidaltolabs/paging-engine": "0.8.1"
+    "@tidaltolabs/paging-engine": "0.8.2"
   }
 }
