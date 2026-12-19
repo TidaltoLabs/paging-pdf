@@ -7,6 +7,11 @@ updated: 2026-12-11
 
 # Paging PDF 变更记录
 
+## [0.8.0] - 2026-12-19
+
+### 变更
+- 随 `markdown-kit v0.8.0` 全仓锁步升版发布，对齐 `@tidaltolabs/paging-engine@0.8.0`。
+
 ## [Unreleased]
 
 ## [0.7.4] - 2026-12-18
