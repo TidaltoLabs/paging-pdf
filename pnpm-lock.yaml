@@ -27,8 +27,8 @@ importers:
   packages/paging-pdf:
     dependencies:
       '@tidaltolabs/paging-engine':
-        specifier: 0.9.0
-        version: 0.9.0(echarts@6.1.0)(markdown-it@14.3.4)
+        specifier: 0.9.1
+        version: 0.9.1(echarts@6.1.0)(markdown-it@14.3.4)
 
 packages:
 
@@ -181,16 +181,16 @@ packages:
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
-  '@tidaltolabs/markdown-echarts@0.9.0':
-    resolution: {integrity: sha512-hiIQetMhl4LvS9TtkxKwqjm+NVQmZJzg4IVeadKjLtCzV5mQ6n5amqYCwdiRYEPCgWppxXJjgIBhXsMwUCsD8g==}
+  '@tidaltolabs/markdown-echarts@0.9.1':
+    resolution: {integrity: sha512-HwRw8EcZnxQoNXj5T2eqhYqcoJ9x2CHmaWoMH+0z3kx/av3exIXTl3y/EX6Wi3Dj3LANDRk4OHgQSWoU5nqNRQ==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
       echarts: ^6.1.0
       markdown-it: ^14.3.0
 
-  '@tidaltolabs/markdown-mermaid@0.9.0':
-    resolution: {integrity: sha512-L6eZGW5sFMsYz0xnubxr1QERiaA3CCiMZY/5xaopA3RWKkxb4NIP8Z/pBdyauPT3pYUaEGRXXjmitSUj4XgcQg==}
+  '@tidaltolabs/markdown-mermaid@0.9.1':
+    resolution: {integrity: sha512-4I/MLjLapHB0bgfxHRsyWeTH1AbPNQ2r6TQUV+ppdB/QfBKMVwQpayvlJQGdBYQwtb9kUsYyDSwe70qS0IkXkg==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       '@mermaid-js/layout-elk': '>=0.1.0'
@@ -201,8 +201,8 @@ packages:
       mermaid:
         optional: true
 
-  '@tidaltolabs/paging-engine@0.9.0':
-    resolution: {integrity: sha512-43IO1nWxAe9PtDxsxhSvJpYMZpv9cl/8nUjJauY9V+ppa9hu+2sjb0Lnir6vVNkHb7y2g7KrlzdwFA9fyaXqGg==}
+  '@tidaltolabs/paging-engine@0.9.1':
+    resolution: {integrity: sha512-+/5HDCY8odcW+lkLV/TASWVAhxHL3LmqTFOys5tzQIuP1XAmAO96POWPDDGeQQbBnOJpGXOH+7mC3eG4ORpreg==}
     engines: {node: '>=22'}
     peerDependencies:
       '@mermaid-js/layout-elk': ^0.2.2
@@ -786,19 +786,19 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@tidaltolabs/markdown-echarts@0.9.0(echarts@6.1.0)(markdown-it@14.3.4)':
+  '@tidaltolabs/markdown-echarts@0.9.1(echarts@6.1.0)(markdown-it@14.3.4)':
     dependencies:
       echarts: 6.1.0
       markdown-it: 14.3.4
       yaml: 2.9.1
       zod: 4.6.7
 
-  '@tidaltolabs/markdown-mermaid@0.9.0': {}
+  '@tidaltolabs/markdown-mermaid@0.9.1': {}
 
-  '@tidaltolabs/paging-engine@0.9.0(echarts@6.1.0)(markdown-it@14.3.4)':
+  '@tidaltolabs/paging-engine@0.9.1(echarts@6.1.0)(markdown-it@14.3.4)':
     dependencies:
-      '@tidaltolabs/markdown-echarts': 0.9.0(echarts@6.1.0)(markdown-it@14.3.4)
-      '@tidaltolabs/markdown-mermaid': 0.9.0
+      '@tidaltolabs/markdown-echarts': 0.9.1(echarts@6.1.0)(markdown-it@14.3.4)
+      '@tidaltolabs/markdown-mermaid': 0.9.1
       pagedjs: 0.4.3
     optionalDependencies:
       echarts: 6.1.0
